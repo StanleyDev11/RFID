@@ -1,6 +1,17 @@
 <?php
+session_start();
+
+// Rediriger si l'utilisateur n'est pas connecté
+if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
+    header('Location: index.php');
+    exit;
+}
+
 // Inclure la connexion à la base de données
 include 'db_connect.php';
+
+$username = $_SESSION['username'] ?? 'Invité';
+$user_role = $_SESSION['role'] ?? 'Utilisateur';
 
 // Initialiser les variables
 $total_users = 0;
@@ -84,8 +95,8 @@ try {
                     <div class="user-profile">
                         <div class="user-avatar">AD</div>
                         <div class="user-info">
-                            <span class="user-name">Admin</span>
-                            <span class="user-role">Administrateur</span>
+                            <span class="user-name"><?php echo htmlspecialchars($username); ?></span>
+                            <span class="user-role"><?php echo htmlspecialchars($user_role); ?></span>
                         </div>
                         <i class="fas fa-chevron-down"></i>
                     </div>
