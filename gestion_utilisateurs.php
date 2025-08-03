@@ -227,5 +227,32 @@ $users_result = $conn->query("SELECT id, uid, nom, prenom, poste FROM utilisateu
     </main>
 
     <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deleteButtons = document.querySelectorAll('button[name="delete_button"]');
+
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault(); // Empêche la soumission immédiate du formulaire
+                    const form = this.closest('form'); // Trouve le formulaire parent
+
+                    Swal.fire({
+                        title: 'Êtes-vous sûr ?',
+                        text: 'Vous ne pourrez pas revenir en arrière !',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Oui, supprimer !',
+                        cancelButtonText: 'Annuler'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            form.submit(); // Soumet le formulaire si confirmé
+                        }
+                    });
+                });
+            });
+        });
+    </script>
 </body>
 </html>

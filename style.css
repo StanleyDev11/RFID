@@ -337,7 +337,9 @@
     }
 
     .activity-table tr:hover {
-        background-color: rgba(52, 152, 219, 0.05);
+        background-color: rgba(52, 152, 219, 0.1);
+        border: 1px solid var(--primary-color);
+        border: 1px solid var(--primary-color);
     }
 
     .user-info-sm {
@@ -449,8 +451,22 @@
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        background-color: var(--success-color); /* Green for add button */
+        background-color: var(--primary-color); /* Blue for add button */
         color: var(--white);
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-actions .btn-primary:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
     }
 
     .form-actions .btn-primary i {

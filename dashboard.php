@@ -144,7 +144,7 @@ try {
         <div class="activity-section">
             <div class="section-header">
                 <h2 class="section-title">Activité Récente</h2>
-                <a href="historique.php" class="view-all">Voir tout <i class="fas fa-arrow-right"></i></a>
+                
             </div>
             
             <div class="table-responsive">
