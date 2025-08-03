@@ -164,16 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['purge_action'])) {
                 </div>
             </div>
 
-            <div class="settings-section form-section">
-                <h2>Apparence</h2>
-                <div class="theme-switcher">
-                    <p>Activer le thème sombre</p>
-                    <label class="switch">
-                        <input type="checkbox" id="theme-toggle">
-                        <span class="slider round"></span>
-                    </label>
-                </div>
-            </div>
+            
 
             <div class="settings-section form-section">
                 <h2>Paramètres du Tableau de Bord</h2>
@@ -221,6 +212,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['purge_action'])) {
                 });
             });
         });
+
+        const refreshIntervalSelect = document.getElementById('refresh-interval');
+        if (refreshIntervalSelect) {
+            // Set initial value from localStorage
+            const savedInterval = localStorage.getItem('refreshInterval');
+            if (savedInterval) {
+                refreshIntervalSelect.value = savedInterval;
+            }
+
+            // Save value to localStorage on change
+            refreshIntervalSelect.addEventListener('change', function() {
+                localStorage.setItem('refreshInterval', this.value);
+            });
+        }
     });
     </script>
 </body>
